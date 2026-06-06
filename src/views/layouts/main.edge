@@ -3,10 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{{ await $slots.title?.() ?? 'njin' }}}</title>
+  <title>{{{ await $slots.title?.() ?? 'Medika Arshaka' }}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
   {{{ await vite.asset('src/client/main.ts') }}}
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased">
+<body class="bg-white text-zinc-900 antialiased font-sans">
   {{{ await $slots.main() }}}
+
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.remove('hidden-reveal'); obs.unobserve(e.target); }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -48px 0px' }
+      );
+      requestAnimationFrame(function () {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.85) {
+            el.classList.add('hidden-reveal');
+            obs.observe(el);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

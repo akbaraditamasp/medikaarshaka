@@ -1,87 +1,829 @@
 @component('layouts/main')
   @slot('title')
-    njin
+    Rumah Sunat Medika Arshaka — Sunat Nyaman, Dokter Berpengalaman
   @end
 
   @slot('main')
-    <div class="relative min-h-screen flex flex-col bg-slate-950 text-slate-100 overflow-hidden">
+  <a href="#konten-utama"
+     class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold">
+    Lewati ke konten utama
+  </a>
 
-      {{-- Background --}}
-      <div class="absolute inset-0 pointer-events-none">
-        <div class="absolute inset-0" style="background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(139,92,246,0.12) 0%,transparent 70%)"></div>
-        <div class="absolute inset-0" style="background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:80px 80px"></div>
-        <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-700/50 to-transparent"></div>
+    {{-- ═══════════════════════════════════════════════
+         NAVBAR
+    ══════════════════════════════════════════════════ --}}
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-zinc-100"
+            x-data="{ open: false }">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+
+        <a href="/" class="shrink-0">
+          <img src="http://localhost:5173/logo.png"
+               alt="Medika Arshaka"
+               class="max-h-10 w-auto max-w-[160px]"
+               loading="eager" />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-0.5" aria-label="Menu utama">
+          @each(nav in [
+            { label: 'Beranda',   href: '/' },
+            { label: 'Prosedur',  href: '#prosedur' },
+            { label: 'Tim Dokter',href: '#dokter' },
+            { label: 'Biaya',     href: '#biaya' },
+            { label: 'Lokasi',    href: '#lokasi' },
+          ])
+            <a href="{{ nav.href }}"
+               class="px-3.5 py-2 text-sm text-zinc-700 hover:text-zinc-900 hover:bg-zinc-50 rounded-lg transition-colors duration-150">
+              {{ nav.label }}
+            </a>
+          @end
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button @click="open = !open"
+                  :aria-expanded="String(open)"
+                  aria-label="Buka menu navigasi"
+                  aria-controls="mobile-nav"
+                  class="md:hidden p-2 -mr-1 rounded-lg hover:bg-zinc-50 transition-colors duration-150">
+            <svg x-show="!open" class="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg x-show="open" style="display: none;" class="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <a href="https://wa.me/6285946132660" target="_blank" rel="noopener noreferrer" class="btn-press hidden md:inline-flex shrink-0 items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary-hover text-white text-sm font-semibold rounded-lg transition-colors duration-150">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M11.997 1.998C6.477 1.998 2 6.476 2 11.997c0 1.762.461 3.418 1.268 4.858L2 22l5.285-1.243A9.958 9.958 0 0011.997 22c5.52 0 9.997-4.477 9.997-9.997 0-5.52-4.477-9.998-9.997-10.005zm0 18.198a8.191 8.191 0 01-4.18-1.143l-.3-.178-3.135.738.768-3.05-.196-.312A8.184 8.184 0 013.812 12c0-4.514 3.672-8.186 8.186-8.186C16.512 3.814 20.184 7.486 20.184 12c0 4.514-3.672 8.196-8.187 8.196z"/>
+            </svg>
+            Hubungi Kami
+          </a>
+        </div>
+
       </div>
 
-      {{-- Top nav --}}
-      <nav class="relative z-10 flex items-center justify-end px-8 py-6">
-        <div class="flex items-center gap-1 text-sm">
-          <a href="/api/auth/login"
-             class="px-4 py-2 text-slate-400 hover:text-slate-100 rounded-lg hover:bg-slate-800/60 transition-all duration-200">
-            Log in
+      {{-- Mobile navigation dropdown --}}
+      <div id="mobile-nav"
+           x-show="open"
+           x-cloak
+           class="md:hidden border-t border-zinc-100 bg-white shadow-md">
+        <nav aria-label="Menu mobile" class="max-w-7xl mx-auto px-5 py-2 flex flex-col divide-y divide-zinc-50">
+          @each(nav in [
+            { label: 'Beranda',    href: '/' },
+            { label: 'Prosedur',  href: '#prosedur' },
+            { label: 'Tim Dokter',href: '#dokter' },
+            { label: 'Biaya',     href: '#biaya' },
+            { label: 'Lokasi',    href: '#lokasi' },
+          ])
+            <a href="{{ nav.href }}"
+               @click="open = false"
+               class="py-3.5 text-sm font-medium text-zinc-700 hover:text-primary transition-colors duration-150">
+              {{ nav.label }}
+            </a>
+          @end
+          <a href="https://wa.me/6285946132660" target="_blank" rel="noopener noreferrer"
+             @click="open = false"
+             class="mt-3 mb-1 btn-press inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-primary-hover text-white text-sm font-semibold rounded-xl transition-colors duration-150">
+            Booking via WhatsApp
           </a>
-          <a href="#"
-             class="px-4 py-2 text-slate-100 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/50 rounded-lg transition-all duration-200">
-            Register
-          </a>
+        </nav>
+      </div>
+
+    </header>
+
+  <main id="konten-utama">
+
+    {{-- ═══════════════════════════════════════════════
+         HERO — committed green, child as protagonist
+    ══════════════════════════════════════════════════ --}}
+    <section class="relative bg-primary overflow-hidden" aria-labelledby="hero-heading">
+      {{-- ─── Decorative ornaments ──────────────────────────── --}}
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+
+        {{-- Concentric rings — top-right corner --}}
+        <div class="absolute -top-28 -right-28 w-[440px] h-[440px] rounded-full border border-white/10"></div>
+        <div class="absolute -top-10 -right-10 w-[280px] h-[280px] rounded-full border border-white/5"></div>
+
+        {{-- Warm depth glow — bottom-left --}}
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full"
+             style="background: radial-gradient(circle, oklch(0.33 0.09 148 / 0.65) 0%, transparent 70%);"></div>
+
+        {{-- Dot grid texture — upper centre --}}
+        <div class="absolute top-6 left-1/4 w-36 h-24 opacity-[0.07]"
+             style="background-image: radial-gradient(circle, white 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
+
+        {{-- Sparkle stars --}}
+        <div class="absolute top-8 right-8 opacity-[0.28]"
+             style="animation: spin-slow 18s linear infinite;">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="white"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
         </div>
-      </nav>
+        <div class="absolute top-24 right-[22%] opacity-[0.18] hidden sm:block">
+          <svg width="9" height="9" viewBox="0 0 20 20" fill="white"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute top-[38%] right-10 opacity-[0.22] hidden lg:block"
+             style="animation: spin-slow 26s linear infinite reverse;">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="white"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
 
-      {{-- Center --}}
-      <main class="relative z-10 flex-1 flex items-center justify-center px-6">
-        <div
-          x-data="{ show: false }"
-          x-init="requestAnimationFrame(() => show = true)"
-          :class="show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
-          class="text-center transition-all duration-700 ease-out"
-        >
+        {{-- Floating dots --}}
+        <div class="absolute top-16 right-[36%] w-1.5 h-1.5 rounded-full bg-white/20 hidden sm:block"></div>
+        <div class="absolute top-36 left-[44%] w-2 h-2 rounded-full bg-white/[0.13] hidden lg:block"></div>
+        <div class="absolute bottom-28 right-[28%] w-1 h-1 rounded-full bg-white/20 hidden lg:block"></div>
 
-          {{-- Wordmark --}}
-          <h1 class="text-8xl md:text-9xl font-bold tracking-tighter mb-4 bg-gradient-to-b from-slate-100 to-slate-400 bg-clip-text text-transparent leading-none select-none">
-            njin
-          </h1>
+        {{-- Plus accent --}}
+        <div class="absolute top-[52%] right-7 opacity-[0.12] hidden lg:block">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="white"><rect x="6" y="0" width="2" height="14"/><rect x="0" y="6" width="14" height="2"/></svg>
+        </div>
 
-          {{-- Tagline --}}
-          <p class="text-slate-500 text-lg tracking-wide mb-10">
-            Build beautiful websites.
-          </p>
+      </div>
 
-          {{-- Divider --}}
-          <div class="flex items-center justify-center gap-3 mb-10">
-            <div class="h-px w-16 bg-gradient-to-r from-transparent to-slate-700"></div>
-            <div class="w-1.5 h-1.5 rounded-full bg-violet-500/60"></div>
-            <div class="h-px w-16 bg-gradient-to-l from-transparent to-slate-700"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-0 lg:pt-12 flex flex-col lg:flex-row items-center gap-10 lg:gap-0">
+
+        {{-- Copy --}}
+        <div class="flex-1 flex flex-col gap-7 lg:pb-20 lg:pr-12">
+          <div class="inline-flex items-center gap-2 w-fit px-3 py-1.5 bg-white/15 rounded-full"
+               style="animation: hero-text-up 0.5s 0ms cubic-bezier(0.16,1,0.3,1) both;">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse shrink-0"></span>
+            <span class="text-xs font-medium text-white/90">Rumah Sunat Terpercaya</span>
           </div>
 
-          {{-- Links --}}
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            @each(link in [
-              { label: 'Documentation', href: '#' },
-              { label: 'GitHub',        href: '#' },
-              { label: 'Changelog',     href: '#' },
+          <div class="flex flex-col gap-4"
+               style="animation: hero-text-up 0.65s 130ms cubic-bezier(0.16,1,0.3,1) both;">
+            <h1 id="hero-heading" class="font-display font-bold text-white leading-tight tracking-tight text-balance"
+                style="font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.03em;">
+              Biar si kecil<br>pulang bangga
+            </h1>
+            <p class="text-white/80 leading-relaxed max-w-md" style="font-size: clamp(1rem, 2vw, 1.125rem);">
+              Prosedur sunat yang nyaman, cepat, dan ditangani dokter berpengalaman.
+              12.000 lebih orang tua sudah mempercayakan si kecil pada kami.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3"
+               style="animation: hero-text-up 0.6s 280ms cubic-bezier(0.16,1,0.3,1) both;">
+            <a href="https://wa.me/6285946132660" target="_blank" rel="noopener noreferrer"
+               class="btn-press inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-semibold text-sm rounded-xl hover:bg-zinc-100 shadow-sm"
+               style="animation: cta-breathe 2.5s 1.5s ease-in-out 3 forwards;">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M11.997 1.998C6.477 1.998 2 6.476 2 11.997c0 1.762.461 3.418 1.268 4.858L2 22l5.285-1.243A9.958 9.958 0 0011.997 22c5.52 0 9.997-4.477 9.997-9.997 0-5.52-4.477-9.998-9.997-10.005zm0 18.198a8.191 8.191 0 01-4.18-1.143l-.3-.178-3.135.738.768-3.05-.196-.312A8.184 8.184 0 013.812 12c0-4.514 3.672-8.186 8.186-8.186C16.512 3.814 20.184 7.486 20.184 12c0 4.514-3.672 8.196-8.187 8.196z"/>
+              </svg>
+              Booking via WhatsApp
+            </a>
+            <a href="#prosedur"
+               class="btn-press inline-flex items-center gap-2 px-6 py-3 border border-white/40 text-white text-sm font-medium rounded-xl hover:bg-white/10 transition-colors duration-150">
+              Lihat prosedur
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1"
+               style="animation: hero-text-up 0.6s 430ms cubic-bezier(0.16,1,0.3,1) both;">
+            <div class="flex -space-x-2">
+              @each(c in ['bg-primary-dark', 'bg-primary-mid', 'bg-white/40', 'bg-white/20'])
+                <div class="w-8 h-8 rounded-full {{ c }} border-2 border-primary flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5 text-white/80" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                  </svg>
+                </div>
+              @end
+            </div>
+            <div>
+              <div class="flex items-center gap-1">
+                @each(i in [1,2,3,4,5])
+                  <svg class="w-3 h-3 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                @end
+              </div>
+              <p class="text-xs text-white/60 mt-0.5">4.9/5 dari 12.000+ pasien</p>
+            </div>
+          </div>
+        </div>
+
+        {{-- Hero image — bleeds to bottom edge of section --}}
+        <div class="w-full lg:w-5/12 shrink-0 flex justify-center lg:justify-end self-end"
+             style="animation: hero-image-in 0.8s 200ms cubic-bezier(0.16,1,0.3,1) both;">
+          <div class="relative w-full max-w-sm lg:max-w-none">
+            <img src="http://localhost:5173/hero.png"
+                 alt="Dokter Medika Arshaka bersama pasien kecil"
+                 class="w-full object-cover rounded-t-3xl"
+                 style="max-height: 540px; object-position: center 30%;"
+                 loading="eager" />
+          </div>
+        </div>
+
+      </div>
+
+      {{-- Wave bottom divider — right-biased, blends into white section below --}}
+      <div class="absolute bottom-0 inset-x-0 pointer-events-none select-none" style="z-index: 15;" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
+             class="block w-full" style="height: 80px;">
+          <path d="M0,80 L0,60 C360,80 720,30 1080,55 C1260,68 1380,40 1440,22 L1440,80 Z" fill="white"/>
+        </svg>
+      </div>
+
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         PARENT WORRIES — conversational, not cards
+    ══════════════════════════════════════════════════ --}}
+    <section class="relative bg-white overflow-hidden" aria-labelledby="faq-heading">
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <div class="absolute -top-20 -right-20 w-[380px] h-[380px] rounded-full border border-primary/[0.07]"></div>
+        <div class="absolute -top-4 -right-4 w-[220px] h-[220px] rounded-full border border-primary/[0.05]"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full" style="background: radial-gradient(circle, oklch(0.49 0.12 148 / 0.06) 0%, transparent 70%);"></div>
+        <div class="absolute top-12 left-[45%] w-32 h-20 opacity-[0.06]" style="background-image: radial-gradient(circle, oklch(0.49 0.12 148) 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
+        <div class="absolute top-10 right-[14%] opacity-[0.18] hidden sm:block" style="animation: spin-slow 24s linear infinite;">
+          <svg width="11" height="11" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute bottom-10 right-[30%] w-1.5 h-1.5 rounded-full bg-primary/[0.12] hidden lg:block"></div>
+        <div class="absolute top-[40%] left-6 w-1 h-1 rounded-full bg-primary/[0.10] hidden lg:block"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+
+        <div class="reveal mb-14 lg:mb-20">
+          <h2 id="faq-heading" class="font-display font-bold text-zinc-900 leading-tight tracking-tight text-balance"
+              style="font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -0.02em;">
+            Yang biasanya orang tua<br class="hidden sm:block"> tanyakan sebelum ke sini
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-0 divide-y divide-zinc-100">
+
+          @each(qa in [
+            {
+              q: 'Apa tidak sakit?',
+              a: 'Prosedur dilakukan dengan anestesi lokal, jadi si kecil tidak merasakan nyeri selama tindakan. Beberapa anak mungkin merasakan sedikit ketidaknyamanan setelah efek anestesi hilang, dan itu wajar serta bisa diatasi dengan obat pereda nyeri biasa.',
+              tag: 'Rasa sakit', idx: 0
+            },
+            {
+              q: 'Berapa lama prosesnya?',
+              a: 'Dari daftar hingga si kecil selesai dan bisa pulang, biasanya 1,5 hingga 2 jam. Tindakan sunat sendiri hanya memakan waktu 30 sampai 45 menit. Sisanya untuk persiapan, pemulihan singkat, dan edukasi perawatan luka.',
+              tag: 'Durasi', idx: 1
+            },
+            {
+              q: 'Kapan si kecil bisa aktif lagi?',
+              a: 'Umumnya dalam 3 sampai 5 hari si kecil sudah bisa beraktivitas ringan. Untuk aktivitas fisik seperti bermain bebas atau olahraga, kami sarankan tunggu sampai 2 minggu. Tim kami akan memberikan panduan perawatan luka yang jelas sebelum pulang.',
+              tag: 'Pemulihan', idx: 2
+            },
+          ])
+            <div class="reveal py-10 lg:py-12 flex flex-col md:flex-row md:items-start gap-4 md:gap-16"
+                 style="--reveal-delay: {{ qa.idx }}">
+              <div class="md:w-2/5 shrink-0 flex flex-col gap-3">
+                <span class="text-xs font-semibold text-primary uppercase tracking-wider">{{ qa.tag }}</span>
+                <h3 class="font-display font-bold text-zinc-900 leading-snug"
+                    style="font-size: clamp(1.25rem, 2.5vw, 1.75rem); letter-spacing: -0.01em;">
+                  {{ qa.q }}
+                </h3>
+              </div>
+              <p class="text-zinc-600 leading-relaxed flex-1 text-pretty" style="font-size: 1.0625rem;">
+                {{ qa.a }}
+              </p>
+            </div>
+          @end
+
+        </div>
+
+      </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         PROCEDURE TIMELINE
+    ══════════════════════════════════════════════════ --}}
+    <section id="prosedur" class="relative bg-primary-surface overflow-hidden" aria-labelledby="prosedur-heading">
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <div class="absolute -bottom-28 -right-28 w-[460px] h-[460px] rounded-full border border-primary/[0.10]"></div>
+        <div class="absolute -bottom-10 -right-10 w-[280px] h-[280px] rounded-full border border-primary/[0.07]"></div>
+        <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full" style="background: radial-gradient(circle, oklch(0.49 0.12 148 / 0.10) 0%, transparent 70%);"></div>
+        <div class="absolute bottom-10 left-1/3 w-36 h-24 opacity-[0.08]" style="background-image: radial-gradient(circle, oklch(0.49 0.12 148) 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
+        <div class="absolute top-8 right-12 opacity-[0.22]" style="animation: spin-slow 20s linear infinite reverse;">
+          <svg width="12" height="12" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute top-[45%] right-[8%] opacity-[0.15] hidden lg:block" style="animation: spin-slow 32s linear infinite;">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute top-16 left-[38%] w-2 h-2 rounded-full bg-primary/[0.14] hidden sm:block"></div>
+        <div class="absolute bottom-20 right-[40%] w-1.5 h-1.5 rounded-full bg-primary/[0.10] hidden lg:block"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+
+        <div class="reveal flex flex-col gap-3 mb-14 lg:mb-20 max-w-2xl">
+          <h2 id="prosedur-heading" class="font-display font-bold text-zinc-900 leading-tight tracking-tight text-balance"
+              style="font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -0.02em;">
+            Ini yang terjadi<br>dari awal sampai pulang
+          </h2>
+          <p class="text-zinc-600 leading-relaxed text-pretty">
+            Tidak ada kejutan. Orang tua tahu apa yang akan dilakukan di setiap tahap.
+          </p>
+        </div>
+
+        {{-- Timeline --}}
+        <div class="relative">
+
+          {{-- Connector line (desktop only) --}}
+          <div class="hidden lg:block absolute top-10 left-10 right-10 h-px bg-zinc-200" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            @each(step in [
+              {
+                n: '1', idx: 0,
+                title: 'Pendaftaran',
+                desc: 'Tiba di klinik, isi formulir singkat, dan konsultasi awal dengan dokter. Biasanya 15–20 menit.',
+                icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2'
+              },
+              {
+                n: '2', idx: 1,
+                title: 'Persiapan',
+                desc: 'Area dibersihkan, anestesi lokal diberikan. Si kecil akan merasa ngantuk dan nyaman.',
+                icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'
+              },
+              {
+                n: '3', idx: 2,
+                title: 'Tindakan',
+                desc: 'Prosedur sunat dilakukan 30–45 menit oleh dokter berpengalaman. Orang tua bisa menemani.',
+                icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'
+              },
+              {
+                n: '4', idx: 3,
+                title: 'Pemulihan & Edukasi',
+                desc: 'Istirahat singkat di klinik, lalu tim kami jelaskan cara merawat luka di rumah. Kontrol gratis.',
+                icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6'
+              },
             ])
-              <a
-                href="{{ link.href }}"
-                class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm text-slate-400 hover:text-slate-100 bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800/80 hover:border-slate-700/80 rounded-xl transition-all duration-200 backdrop-blur-sm"
-              >
-                {{ link.label }}
-                <svg class="w-3 h-3 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-              </a>
+              <div class="reveal flex flex-col gap-5" style="--reveal-delay: {{ step.idx }}">
+                <div class="relative w-20 h-20 rounded-2xl bg-white border-2 border-primary-light flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="{{ step.icon }}"/>
+                  </svg>
+                  <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center font-display">
+                    {{ step.n }}
+                  </span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="font-display font-bold text-zinc-900 text-lg">{{ step.title }}</h3>
+                  <p class="text-zinc-600 text-sm leading-relaxed text-pretty">{{ step.desc }}</p>
+                </div>
+              </div>
             @end
           </div>
+        </div>
+
+      </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         DOCTOR TEAM
+    ══════════════════════════════════════════════════ --}}
+    <section id="dokter" class="relative bg-white overflow-hidden" aria-labelledby="dokter-heading">
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <div class="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full border border-primary/[0.07]"></div>
+        <div class="absolute -top-8 -left-8 w-[240px] h-[240px] rounded-full border border-primary/[0.05]"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full" style="background: radial-gradient(circle, oklch(0.49 0.12 148 / 0.07) 0%, transparent 70%);"></div>
+        <div class="absolute top-10 right-[30%] w-32 h-20 opacity-[0.06]" style="background-image: radial-gradient(circle, oklch(0.49 0.12 148) 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
+        <div class="absolute bottom-12 left-[20%] opacity-[0.16] hidden sm:block" style="animation: spin-slow 28s linear infinite;">
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute top-[35%] right-8 opacity-[0.10] hidden lg:block">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="oklch(0.49 0.12 148)"><rect x="6" y="0" width="2" height="14"/><rect x="0" y="6" width="14" height="2"/></svg>
+        </div>
+        <div class="absolute top-20 right-[12%] w-1.5 h-1.5 rounded-full bg-primary/[0.12] hidden sm:block"></div>
+        <div class="absolute bottom-16 left-[50%] w-1 h-1 rounded-full bg-primary/[0.10] hidden lg:block"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div class="flex flex-col gap-3 max-w-lg">
+            <h2 id="dokter-heading" class="font-display font-bold text-zinc-900 leading-tight tracking-tight text-balance"
+                style="font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -0.02em;">
+              Ditangani dokter<br>yang sudah berpengalaman
+            </h2>
+            <p class="text-zinc-600 leading-relaxed">
+              Semua dokter kami berlatar belakang spesialis bedah dan telah menangani ribuan prosedur sunat.
+            </p>
+          </div>
+          <a href="#kontak" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-hover transition-colors shrink-0">
+            Lihat jadwal praktek
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          @each(doc in [
+            { idx: 0, name: 'dr. Ahmad Faisal',    spec: 'Bedah Umum',   exp: '12 tahun', bio: 'Spesialis bedah anak dengan fokus tindakan minimal invasi.' },
+            { idx: 1, name: 'dr. Rina Kusumawati', spec: 'Bedah Anak',   exp: '9 tahun',  bio: 'Terlatih dalam teknik laser dan konvensional untuk semua usia.' },
+            { idx: 2, name: 'dr. Budi Santoso',    spec: 'Bedah Umum',   exp: '15 tahun', bio: 'Senior dokter klinik, menangani lebih dari 8.000 prosedur.' },
+            { idx: 3, name: 'dr. Sari Dewi',       spec: 'Bedah Anak',   exp: '7 tahun',  bio: 'Spesialis penanganan anak dengan pendekatan ramah dan tenang.' },
+          ])
+            <div class="reveal flex flex-col rounded-2xl overflow-hidden border border-zinc-100 hover:border-primary-light hover:shadow-md transition-all duration-200"
+                 style="--reveal-delay: {{ doc.idx }}">
+              {{-- Avatar --}}
+              <div class="w-full aspect-[3/2] bg-primary-surface flex items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
+                  <span class="font-display font-bold text-white text-xl">{{ (doc.name.split(' ')[1]?.charAt(0) || doc.name.charAt(0)).toUpperCase() }}</span>
+                </div>
+              </div>
+              {{-- Info --}}
+              <div class="p-5 flex flex-col gap-1.5">
+                <p class="font-display font-bold text-zinc-900 text-sm leading-snug">{{ doc.name }}</p>
+                <p class="text-xs text-primary font-semibold">{{ doc.spec }}</p>
+                <p class="text-xs text-zinc-600 mt-0.5">{{ doc.exp }} pengalaman</p>
+                <p class="text-xs text-zinc-600 leading-relaxed mt-1 hidden sm:block text-pretty">{{ doc.bio }}</p>
+              </div>
+            </div>
+          @end
+        </div>
+
+      </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         TESTIMONIALS — dark section
+    ══════════════════════════════════════════════════ --}}
+    <section class="relative bg-zinc-900 text-white overflow-hidden" aria-labelledby="ulasan-heading">
+
+      {{-- ─── Decorative ornaments ──────────────────────────── --}}
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+
+        {{-- Concentric rings — bottom-left --}}
+        <div class="absolute -bottom-32 -left-32 w-[480px] h-[480px] rounded-full border border-white/[0.06]"></div>
+        <div class="absolute -bottom-16 -left-16 w-[300px] h-[300px] rounded-full border border-white/[0.04]"></div>
+
+        {{-- Warm glow — top-right --}}
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full"
+             style="background: radial-gradient(circle, oklch(0.49 0.12 148 / 0.18) 0%, transparent 70%);"></div>
+
+        {{-- Dot grid — top centre --}}
+        <div class="absolute top-8 right-1/3 w-40 h-28 opacity-[0.05]"
+             style="background-image: radial-gradient(circle, white 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
+
+        {{-- Sparkle stars --}}
+        <div class="absolute top-10 left-10 opacity-[0.20]"
+             style="animation: spin-slow 22s linear infinite;">
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="white"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute bottom-16 right-12 opacity-[0.15] hidden sm:block"
+             style="animation: spin-slow 30s linear infinite reverse;">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="white"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute top-[45%] right-[18%] opacity-[0.10] hidden lg:block">
+          <svg width="9" height="9" viewBox="0 0 20 20" fill="white"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+
+        {{-- Floating dots --}}
+        <div class="absolute top-20 right-[40%] w-1.5 h-1.5 rounded-full bg-white/[0.12] hidden sm:block"></div>
+        <div class="absolute bottom-24 left-[38%] w-2 h-2 rounded-full bg-white/[0.08] hidden lg:block"></div>
+        <div class="absolute top-[55%] left-14 w-1 h-1 rounded-full bg-white/[0.15] hidden lg:block"></div>
+
+        {{-- Plus accent --}}
+        <div class="absolute bottom-12 left-[22%] opacity-[0.08] hidden lg:block">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="white"><rect x="6" y="0" width="2" height="14"/><rect x="0" y="6" width="14" height="2"/></svg>
+        </div>
+
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+
+        <div class="reveal flex flex-col gap-3 mb-12 max-w-xl">
+          <h2 id="ulasan-heading" class="font-display font-bold leading-tight tracking-tight text-balance"
+              style="font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -0.02em;">
+            Cerita dari keluarga<br>yang sudah ke sini
+          </h2>
+          <p class="text-zinc-400 leading-relaxed">Lebih dari 12.000 orang tua sudah mempercayakan si kecil pada tim kami.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          @each(review in [
+            {
+              idx: 0,
+              name: 'Ibu Nurul Hidayah',
+              role: 'Ibu dari Raihan, 6 tahun',
+              rating: 5,
+              text: 'Saya yang tadinya sangat khawatir langsung tenang setelah konsultasi. Dokternya sabar menjelaskan prosedur dari awal. Raihan bahkan tidak menangis sama sekali. Pulang dengan senyum dan bangga cerita ke kakaknya.'
+            },
+            {
+              idx: 1,
+              name: 'Bapak Deden Suharno',
+              role: 'Ayah dari Farel, 8 tahun',
+              rating: 5,
+              text: 'Prosesnya sangat profesional dan bersih. Anakku sempat takut, tapi dokter dan susternya pandai membuat dia nyaman. Perawatan pasca sunat juga dijelaskan detail. Tiga hari sudah minta main bola.'
+            },
+            {
+              idx: 2,
+              name: 'Ibu Siti Rahayu',
+              role: 'Ibu dari Daffa, 7 tahun',
+              rating: 5,
+              text: 'Tidak sampai satu jam Daffa sudah selesai dan siap pulang. Yang paling saya apresiasi adalah tim dokter yang komunikatif, tidak buru-buru menjawab pertanyaan saya meski ada antrian panjang.'
+            },
+            {
+              idx: 3,
+              name: 'Bapak Hendra Wijaya',
+              role: 'Ayah dari kembar Aqil & Aziz',
+              rating: 5,
+              text: 'Dua anak sekaligus! Awalnya panik, tapi klinik ini ternyata sangat terorganisir. Jadwal diatur rapi, tidak ada tumpang tindih. Kedua anak selesai dalam waktu yang dijanjikan.'
+            },
+            {
+              idx: 4,
+              name: 'Ibu Ratna Dewi',
+              role: 'Ibu dari Aryo, 10 tahun',
+              rating: 5,
+              text: 'Aryo orangnya pemikir, banyak tanya sebelum masuk. Dokternya menjawab semua pertanyaan anak saya dengan serius, tidak menganggap remeh. Itu yang membuat dia percaya dan mau menjalani prosedur tanpa drama.'
+            },
+          ])
+            <div class="reveal bg-zinc-800 rounded-2xl p-6 flex flex-col gap-4 border border-zinc-700/50"
+                 style="--reveal-delay: {{ review.idx }}">
+              <div class="flex items-center gap-1" role="img" aria-label="Rating {{ review.rating }} dari 5 bintang">
+                @each(i in [1,2,3,4,5])
+                  <svg class="w-3.5 h-3.5 {{ i <= review.rating ? 'text-accent' : 'text-zinc-600' }}" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                @end
+              </div>
+              <p class="text-zinc-300 text-sm leading-relaxed flex-1 text-pretty">"{{ review.text }}"</p>
+              <div class="flex items-center gap-2.5 pt-3 border-t border-zinc-700/50">
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold font-display shrink-0">
+                  {{ review.name.charAt(0) }}
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white leading-none">{{ review.name }}</p>
+                  <p class="text-xs text-zinc-400 mt-0.5">{{ review.role }}</p>
+                </div>
+              </div>
+            </div>
+          @end
+        </div>
+
+      </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         PRICING
+    ══════════════════════════════════════════════════ --}}
+    <section id="biaya" class="relative bg-white overflow-hidden" aria-labelledby="biaya-heading">
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full border border-primary/[0.07]"></div>
+        <div class="absolute -bottom-12 -left-12 w-[300px] h-[300px] rounded-full border border-primary/[0.05]"></div>
+        <div class="absolute -top-16 -right-16 w-72 h-72 rounded-full" style="background: radial-gradient(circle, oklch(0.49 0.12 148 / 0.07) 0%, transparent 70%);"></div>
+        <div class="absolute top-8 left-[40%] w-36 h-24 opacity-[0.06]" style="background-image: radial-gradient(circle, oklch(0.49 0.12 148) 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
+        <div class="absolute top-12 right-[10%] opacity-[0.18] hidden sm:block" style="animation: spin-slow 22s linear infinite reverse;">
+          <svg width="11" height="11" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute bottom-14 right-[22%] opacity-[0.14] hidden lg:block">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute top-[50%] left-8 opacity-[0.09] hidden lg:block">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="oklch(0.49 0.12 148)"><rect x="6" y="0" width="2" height="14"/><rect x="0" y="6" width="14" height="2"/></svg>
+        </div>
+        <div class="absolute top-24 left-[20%] w-2 h-2 rounded-full bg-primary/[0.10] hidden sm:block"></div>
+        <div class="absolute bottom-20 right-[45%] w-1.5 h-1.5 rounded-full bg-primary/[0.08] hidden lg:block"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+
+        <div class="reveal flex flex-col gap-3 mb-14 max-w-xl">
+          <h2 id="biaya-heading" class="font-display font-bold text-zinc-900 leading-tight tracking-tight text-balance"
+              style="font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -0.02em;">
+            Biaya yang transparan,<br>tanpa kejutan
+          </h2>
+          <p class="text-zinc-600 leading-relaxed">Pilih paket sesuai kebutuhan. Tidak ada biaya tersembunyi. Kontrol pasca prosedur gratis untuk semua paket.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          @each(plan in [
+            {
+              idx: 0,
+              name: 'Sunat Klasik',
+              price: 'Rp 750.000',
+              tagline: 'Prosedur dasar dengan standar medis penuh.',
+              highlight: false,
+              badge: null,
+              features: [
+                'Konsultasi dokter sebelum tindakan',
+                'Tindakan metode konvensional',
+                'Anestesi lokal',
+                'Obat perawatan luka',
+                '1× kontrol gratis',
+              ],
+            },
+            {
+              idx: 1,
+              name: 'Sunat Laser',
+              price: 'Rp 1.200.000',
+              tagline: 'Paling diminati: pemulihan lebih cepat, lebih presisi.',
+              highlight: true,
+              badge: 'Paling Diminati',
+              features: [
+                'Konsultasi dokter sebelum tindakan',
+                'Tindakan metode laser elektrik',
+                'Anestesi lokal',
+                'Obat perawatan luka lengkap',
+                '2× kontrol gratis',
+                'Sertifikat sunat',
+              ],
+            },
+            {
+              idx: 2,
+              name: 'Sunat Premium',
+              price: 'Rp 1.850.000',
+              tagline: 'Paket lengkap dengan perawatan eksklusif dan privasi penuh.',
+              highlight: false,
+              badge: null,
+              features: [
+                'Konsultasi dokter prioritas',
+                'Tindakan laser + anestesi sedasi ringan',
+                'Ruang tindakan privat',
+                'Paket perawatan lengkap',
+                '3× kontrol gratis',
+                'Sertifikat sunat',
+                'Snack & minuman pasca tindakan',
+              ],
+            },
+          ])
+            <div class="reveal relative flex flex-col rounded-2xl border {{ plan.highlight ? 'border-primary bg-primary text-white shadow-xl shadow-primary/20 -mt-0 md:-mt-4 md:-mb-4' : 'border-zinc-200 bg-white' }} p-7 gap-6"
+                 style="--reveal-delay: {{ plan.idx }}">
+
+              @if(plan.badge)
+                <div class="absolute -top-3 left-6 px-3 py-1 bg-accent text-white text-xs font-bold rounded-full">
+                  {{ plan.badge }}
+                </div>
+              @end
+
+              <div class="flex flex-col gap-2">
+                <p class="font-display font-bold {{ plan.highlight ? 'text-white/70' : 'text-zinc-600' }} text-sm tracking-wide">
+                  {{ plan.name }}
+                </p>
+                <p class="font-display font-bold {{ plan.highlight ? 'text-white' : 'text-zinc-900' }} leading-none"
+                   style="font-size: clamp(1.75rem, 3vw, 2.25rem);">
+                  {{ plan.price }}
+                </p>
+                <p class="text-sm {{ plan.highlight ? 'text-white/70' : 'text-zinc-600' }} leading-snug text-pretty">
+                  {{ plan.tagline }}
+                </p>
+              </div>
+
+              <div class="h-px {{ plan.highlight ? 'bg-white/20' : 'bg-zinc-100' }}"></div>
+
+              <ul class="flex flex-col gap-3 flex-1">
+                @each(f in plan.features)
+                  <li class="flex items-start gap-2.5 text-sm {{ plan.highlight ? 'text-white/85' : 'text-zinc-600' }}">
+                    <svg class="w-4 h-4 shrink-0 mt-0.5 {{ plan.highlight ? 'text-accent-light' : 'text-primary' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    {{ f }}
+                  </li>
+                @end
+              </ul>
+
+              <a href="#"
+                 class="btn-press mt-auto inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold {{ plan.highlight ? 'bg-white text-primary hover:bg-zinc-50' : 'bg-primary text-white hover:bg-primary-hover' }}">
+                Pilih paket ini
+              </a>
+            </div>
+          @end
+        </div>
+
+        <p class="reveal text-center text-sm text-zinc-600 mt-8">
+          Harga bisa berbeda berdasarkan kondisi medis. Konsultasi awal gratis untuk kepastian harga.
+        </p>
+
+      </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════
+         LOCATION + BOOKING CTA
+    ══════════════════════════════════════════════════ --}}
+    <section id="lokasi" class="relative bg-primary-surface overflow-hidden" aria-labelledby="lokasi-heading">
+      <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <div class="absolute -top-20 -right-20 w-[400px] h-[400px] rounded-full border border-primary/[0.10]"></div>
+        <div class="absolute -top-4 -right-4 w-[220px] h-[220px] rounded-full border border-primary/[0.07]"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full" style="background: radial-gradient(circle, oklch(0.49 0.12 148 / 0.12) 0%, transparent 70%);"></div>
+        <div class="absolute bottom-8 right-[35%] w-36 h-24 opacity-[0.08]" style="background-image: radial-gradient(circle, oklch(0.49 0.12 148) 1.5px, transparent 1.5px); background-size: 10px 10px;"></div>
+        <div class="absolute top-10 left-[12%] opacity-[0.20]" style="animation: spin-slow 20s linear infinite;">
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute bottom-12 right-[10%] opacity-[0.14] hidden lg:block" style="animation: spin-slow 34s linear infinite reverse;">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="oklch(0.49 0.12 148)"><path d="M10 0L11.5 8.5L20 10L11.5 11.5L10 20L8.5 11.5L0 10L8.5 8.5Z"/></svg>
+        </div>
+        <div class="absolute top-[40%] right-[20%] opacity-[0.10] hidden lg:block">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="oklch(0.49 0.12 148)"><rect x="6" y="0" width="2" height="14"/><rect x="0" y="6" width="14" height="2"/></svg>
+        </div>
+        <div class="absolute top-16 right-[42%] w-2 h-2 rounded-full bg-primary/[0.14] hidden sm:block"></div>
+        <div class="absolute bottom-24 left-[34%] w-1.5 h-1.5 rounded-full bg-primary/[0.10] hidden lg:block"></div>
+        <div class="absolute top-[60%] left-10 w-1 h-1 rounded-full bg-primary/[0.12] hidden lg:block"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+
+        <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+
+          {{-- Copy + CTA --}}
+          <div class="flex flex-col gap-8">
+            <div class="flex flex-col gap-3">
+              <h2 id="lokasi-heading" class="font-display font-bold text-zinc-900 leading-tight tracking-tight text-balance"
+                  style="font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -0.02em;">
+                Kunjungi klinik kami
+              </h2>
+              <p class="text-zinc-600 leading-relaxed text-pretty">
+                Kami menerima pasien setiap hari, termasuk akhir pekan. Booking terlebih dahulu untuk kepastian jadwal.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              @each(info in [
+                {
+                  icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z',
+                  label: 'Alamat',
+                  value: 'Gg. H. Yunus, RT.001/RW.003, Neroktog, Kec. Pinang, Kota Tangerang, Banten 15145'
+                },
+                {
+                  icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
+                  label: 'Telepon & WhatsApp',
+                  value: '+62 859-4613-2660'
+                },
+                {
+                  icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+                  label: 'Jam Operasional',
+                  value: 'Senin – Minggu, 08.00 – 20.00 WIB'
+                },
+              ])
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-primary-light flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="{{ info.icon }}"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-zinc-600 mb-0.5">{{ info.label }}</p>
+                    <p class="text-sm font-medium text-zinc-800 leading-snug text-pretty">{{ info.value }}</p>
+                  </div>
+                </div>
+              @end
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="https://wa.me/6285946132660" target="_blank" rel="noopener noreferrer"
+                 class="btn-press inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary hover:bg-primary-hover text-white font-semibold text-sm rounded-xl transition-colors duration-150">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                  <path d="M11.997 1.998C6.477 1.998 2 6.476 2 11.997c0 1.762.461 3.418 1.268 4.858L2 22l5.285-1.243A9.958 9.958 0 0011.997 22c5.52 0 9.997-4.477 9.997-9.997 0-5.52-4.477-9.998-9.997-10.005zm0 18.198a8.191 8.191 0 01-4.18-1.143l-.3-.178-3.135.738.768-3.05-.196-.312A8.184 8.184 0 013.812 12c0-4.514 3.672-8.186 8.186-8.186C16.512 3.814 20.184 7.486 20.184 12c0 4.514-3.672 8.196-8.187 8.196z"/>
+                </svg>
+                Booking via WhatsApp
+              </a>
+              <a href="tel:+6285946132660"
+                 class="btn-press inline-flex items-center justify-center gap-2 px-6 py-3 border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50 font-medium text-sm rounded-xl transition-colors duration-150">
+                <svg class="w-4 h-4 shrink-0 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                Hubungi via Telepon
+              </a>
+            </div>
+          </div>
+
+          {{-- Google Maps embed --}}
+          <div class="w-full h-80 lg:h-full min-h-72 rounded-2xl overflow-hidden border border-zinc-200 shadow-sm">
+            <iframe
+              src="https://maps.google.com/maps?q=Gg.+H.+Yunus,+RT.001%2FRW.003,+Neroktog,+Kec.+Pinang,+Kota+Tangerang,+Banten+15145&output=embed&z=16"
+              width="100%" height="100%" style="border:0; display:block;"
+              allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Peta lokasi Medika Arshaka">
+            </iframe>
+          </div>
 
         </div>
-      </main>
+      </div>
+    </section>
 
-      {{-- Version footer --}}
-      <footer class="relative z-10 flex items-center justify-center px-8 py-6">
-        <p class="text-xs text-slate-700 tracking-widest uppercase">
-          Bun &nbsp;·&nbsp; Elysia v1 &nbsp;·&nbsp; SurrealDB &nbsp;·&nbsp; EdgeJS
-        </p>
-      </footer>
+  </main>
 
-    </div>
+    {{-- ═══════════════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════════════════ --}}
+    <footer class="border-t border-zinc-100 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/" class="shrink-0">
+          <img src="http://localhost:5173/logo.png"
+               alt="Medika Arshaka"
+               class="max-h-8 w-auto max-w-[140px]"
+               loading="lazy" />
+        </a>
+        <p class="text-xs text-zinc-500 text-center">Rumah Sunat Medika Arshaka. Izin Klinik No. 123/DKI/2020.</p>
+        <div class="flex items-center gap-5">
+          @each(link in [
+            { label: 'Kebijakan Privasi', href: '#' },
+            { label: 'Syarat Layanan',   href: '#' },
+            { label: 'Kontak',           href: '#lokasi' },
+          ])
+            <a href="{{ link.href }}" class="text-xs text-zinc-500 hover:text-zinc-800 transition-colors">
+              {{ link.label }}
+            </a>
+          @end
+        </div>
+      </div>
+    </footer>
+
   @end
 @end
